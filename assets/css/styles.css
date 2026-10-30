@@ -2575,6 +2575,37 @@ a.pager-btn:hover {
     flex-direction: column;
   }
 }
+/* 対話劇(『同位体と准教授』など): 話者ごとに文字色を変える。
+   本文は <div class="dialogue"> の中に <p class="dlg dlg-話者"> が並ぶ形(公開ツール/convert.py が出力する)。 */
+.dialogue {
+  --sp-yuna: #9cc8ee; /* 柚菜: 空色 */
+  --sp-kanai: #e9c891; /* 金井: ランプの琥珀色 */
+}
+
+.dialogue .dlg {
+  margin: 0 0 0.55em;
+  line-height: 1.9;
+  color: var(--ink-body);
+}
+
+.dialogue .dlg-yuna {
+  color: var(--sp-yuna);
+}
+
+.dialogue .dlg-kanai {
+  color: var(--sp-kanai);
+}
+
+/* 話者名は画面には出さず、読み上げソフトにだけ伝える */
+.dialogue .dlg-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* 路線色（_data/lines.yml から生成） */
 .ln-M {
   --c: #e3a73b;

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E4NPYH1T62"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-E4NPYH1T62');
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <title>夢似科学</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://kxnilqrecy.github.io/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/site.js" defer></script>
+    <link type="application/atom+xml" rel="alternate" href="https://kxnilqrecy.github.io/feed.xml" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>夢似科学</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="夢似科学" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="夢似科学の主張" />
+<meta name="twitter:description" property="og:description" content="夢似科学の主張" />
+<link rel="canonical" href="https://kxnilqrecy.github.io/pseudrences/%E5%A4%A2%E4%BC%BC%E7%A7%91%E5%AD%A6.html" />
+<meta property="og:url" content="https://kxnilqrecy.github.io/pseudrences/%E5%A4%A2%E4%BC%BC%E7%A7%91%E5%AD%A6.html" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-30T20:36:34+09:00" />
+<meta property="article:modified_time" content="2026-10-30T20:36:34+09:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="夢似科学" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-10-30T20:36:34+09:00","datePublished":"2026-10-30T20:36:34+09:00","description":"夢似科学の主張","headline":"夢似科学","mainEntityOfPage":{"@type":"WebPage","@id":"https://kxnilqrecy.github.io/pseudrences/%E5%A4%A2%E4%BC%BC%E7%A7%91%E5%AD%A6.html"},"url":"https://kxnilqrecy.github.io/pseudrences/%E5%A4%A2%E4%BC%BC%E7%A7%91%E5%AD%A6.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <meta name="google-site-verification" content="1XS-_jxYV-ZnPNosmqWTDri7p8729Qo40Ylm4px0YWA" />
+  </head><body style="--line: #a184e6">
+    <div class="clock">
+    <div id="clock2">----.----.----.----</div>
+    <div id="clock1">Xq--Lp--</div>
+    <div id="clock3">--</div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    fetch('https://kxnilqrecy.github.io/assets/csv/jungo.csv')
+        .then(response => response.text())
+        .then(data => parseCSV(data));
+});
+function decToBase62(num_){
+  if (num_ === null) return void 0;
+  let num = Number(num_);
+  if (isNaN(num)) return void 0;
+  if (Math.floor(num) !== num) return void 0;
+  
+  let is_negative = num < 0;
+  num = Math.abs(num);
+  
+  let ret = "", digit = 0;
+  while(true){
+    digit = num % 62;
+    if (digit < 10)
+      ret+=String(digit); //0-9
+    else if (digit < 36)
+      ret+=String.fromCharCode(digit + 55); //A-Z
+    else
+      ret+=String.fromCharCode(digit + 61); //a-z
+    if (num < 62)
+      break;
+    else
+      num = Math.floor(num / 62);
+  }
+  if (is_negative) ret+="-";
+  return ret.split("").reverse().join("");
+}
+function parseCSV(data) {
+    const jungos = data.split('\n');
+    const lpmark = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘', '🌑'];
+    let nowdate = new Date();
+    const epochdate = new Date(2019, 4, 1, 18);
+    let deltadate = (nowdate.getTime() - epochdate.getTime()) / 1000 / 86400;
+    let day = Math.floor(deltadate);
+    let time = (deltadate - day);
+    let hisuiepoch = new Date(2005, 7, 15);
+    let hisuinum = Math.floor((nowdate.getTime() - hisuiepoch.getTime()) / 86400000);
+    let nowjungo = jungos[day];
+    let koku = Math.floor((time * 96) * 10) / 10;
+    const lunarepoch = new Date(2019, 4, 5, 7, 45);
+    let lunardelta = (nowdate.getTime() - lunarepoch.getTime()) / 1000 / 86400;
+    let lp = Math.floor((lunardelta - Math.floor(lunardelta / 29.530582990) * 29.530582990) * 10) / 10;
+    let lpmknum = Math.floor((lunardelta - Math.floor(lunardelta / 29.530582990) * 29.530582990) / 29.530582990 * 8 + 0.5);
+    let mk = lpmark[lpmknum];
+    const xqepoch = new Date(2018, 8, 23, 10, 54);
+    let xqdelta = (nowdate.getTime() - xqepoch.getTime()) / 1000 / 86400;
+    let xq = Math.floor(Math.ceil(xqdelta / 365.242050827423) * 365.242050827423 - xqdelta);
+    const qiepoch = new Date(2005, 8, 23, 7, 23);
+    let qidelta = (nowdate.getTime() - qiepoch.getTime()) / 1000 / 86400;
+    let qi = Math.floor(qidelta / 52.177435832489);
+    document.getElementById('clock1').textContent = `Xq${xq}Lp${lp}${mk}`
+    document.getElementById('clock3').textContent = `${nowjungo}(第${qi}期):&${hisuinum}-${koku}刻`;
+    const longepoch = new Date(-5513, 8, 26);
+    let longdelta = nowdate.getTime() - longepoch.getTime();
+    let long1 = ('0000' + decToBase62(longdelta % 14776334)).slice(-4);
+    let long2 = ('0000' + decToBase62(longdelta % 14776331)).slice(-4);
+    let long3 = ('0000' + decToBase62(longdelta % 14776329)).slice(-4);
+    let long4 = ('0000' + decToBase62(longdelta % 14776327)).slice(-4);
+    document.getElementById('clock2').textContent = `${long1}.${long2}.${long3}.${long4}`;
+}
+    </script>
+</div>
+    <header class="band">
+      <canvas class="city" data-mode="band" aria-hidden="true"></canvas>
+      <div class="wrap band-inner">
+        <a class="band-home" href="/">恵生ニルクレシィ<span>KXNILQRECY</span></a>
+        <a class="band-sec" href="/subcontents/pseudrences.html"><span class="chips"><b class="ln-P">P</b></span>
+<span>夢似科学理論研究所(LoPT)</span></a>
+      </div>
+    </header>
+    <main class="wrap page-main">
+      <article class="entry">
+  <header class="entry-head">
+    <div class="entry-meta">
+      <span class="hisui-tiles" data-flap="chars">&amp;7744</span>
+    </div>
+
+    <h1 class="entry-title">夢似科学</h1>
+    <div class="tags"><span class="tag">#メイン</span>
+    </div>
+  </header>
+
+  <div class="prose">
+    <h2 id="夢似科学の主張">夢似科学の主張</h2>
+
+<p>「人間の記憶は全て現実世界と同等の機能を持つ仮想世界(<a href="./光圏.html">光圏</a>)の組み合わせ(→<a href="./空間.html">空間</a>)で記述することができる」</p>
+
+<p>「仮想世界は『現実世界となんらかの差異を持つ世界』として定義され(→<a href="./変位.html">変位</a>)、その差異の大きさをある種の『距離』としたときその光圏を『意味』として解釈できる(→変位意味論)」</p>
+
+<p>「仮想世界を現実世界と等価であるという前提を置いたとき、意識を持つ存在に対して内部的である記憶を外宇宙の仮想世界と自身との関係(→<a href="./保証人.html">保証人</a>及び<a href="./コンフィヒター.html">コンフィヒター</a>)に還元することができる」</p>
+
+<p>「これを逆に見ると異世界と現実世界の関係を意識及び記憶という内世界的要素に収めることが出来て、それ(異世界の箱=多角形<a href="./空間.html">空間</a>)の要件として主観を持っていること(→ルセプターテート)を要求する」</p>
+
+<p>「情報は物質の組み合わせ(→<a href="./領域.html">領域</a>)によって表現され、また同時に情報が世界同士の相対的位置関係つまり光圏場ベクトル(→規則)によって表現できることを主張している」</p>
+
+<h2 id="主観公理">主観公理</h2>
+
+<p>疾碓旬に、旧主観公理は仕分けされた(→<a href="./主観.html">主観</a>)。公理として残るのは存在主張のみである。</p>
+
+<p><strong>遂行的正当化</strong>: この確定が刻まれたという事実そのものが、それを刻んだハブの存在を保証する。</p>
+
+<p><strong>指標的定義</strong>: 私とは、いまこの確定を刻んでいるハブのことである。</p>
+
+<p>旧条文「意識の持ち主自身がその意識を持っていることを自覚している」の内容は、自覚=直前の写しの自認(遅延込み)として定理化された。匿名的な存在保証(主観がもれなく存在すること)は<a href="./ルセプターテート.html">ルセプターテート</a>が担う。</p>
+
+<h2 id="ルセプターテートの理念">ルセプターテートの理念</h2>
+
+<p>「主観は夢似科学において特別な役割を持つので、常に主観は『(もれなく)だぶりなく』存在していなければならない」</p>
+
+<p>「だぶりなく」は粒度レベルの内部で成立する(粒度相対のルセプターテート性)。</p>
+
+<h2 id="夢似科学の俯瞰">夢似科学の俯瞰</h2>
+
+<p>「光圏/アールフィル」は静的であり、「世界/コンフィヒター」は動的である。</p>
+
+<p>「光圏/物理/領域」は排他的であり、「意味/論理/空間」は包括的である。</p>
+
+<h3 id="三層の分業疾碓旬">三層の分業(疾碓旬)</h3>
+
+<ul>
+  <li><strong>光圏</strong>: 静的な中身(確定した衫理の集合)</li>
+  <li><strong><a href="./コンフィヒター.html">コンフィヒター</a></strong>: 動く主観の線(選び直しの軌跡)</li>
+  <li><strong><a href="./世界.html">世界</a></strong>: コンフィヒターの移動に課される保存規則の適用範囲(保存域)</li>
+</ul>
+
+
+  </div>
+
+  <footer class="entry-foot">
+    <nav class="station-sign" aria-label="前後の記事">
+  <div class="ss-name">夢似科学</div>
+  <div class="ss-bar"></div>
+  <div class="ss-adj">
+    <a class="ss-prev" href="/pseudrences/%E5%A4%89%E4%BD%8D.html" rel="prev"><span class="ss-arrow">←</span><span class="ss-label">変位</span></a>
+    <a class="ss-next" href="/pseudrences/%E6%97%AC%E5%8F%B7%E4%B8%80%E8%A6%A7.html" rel="next"><span class="ss-label">旬号一覧</span><span class="ss-arrow">→</span></a>
+  </div>
+</nav>
+
+    <a class="back-link" href="/subcontents/pseudrences.html"><span class="chips"><b class="ln-P">P</b></span>
+夢似科学理論研究所(LoPT) の一覧へ</a>
+  </footer>
+</article>
+
+    </main>
+
+    <section class="clap">
+      <a class="clap-button" target="_blank" rel="noopener"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSf8Rbm2HnNLdgz9WNBHKIjXeYU-UOu1fyLgdD2bV5n3VON3Ww/viewform?usp=pp_url&amp;entry.1520216979=%2Fpseudrences%2F%25E5%25A4%25A2%25E4%25BC%25BC%25E7%25A7%2591%25E5%25AD%25A6.html&amp;entry.107882307=%E5%A4%A2%E4%BC%BC%E7%A7%91%E5%AD%A6">
+        <span class="knob">PUSH</span>
+        <span>うなづき<br>(外部サイトに遷移します)</span>
+      </a>
+    </section>
+
+    <footer class="site-foot">
+      <a href="/">恵生ニルクレシィ</a>
+      <span>KXNILQRECY</span>
+    </footer>
+  </body>
+</html>
