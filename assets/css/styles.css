@@ -397,6 +397,77 @@ img {
 }
 
 /* ───────── 発車案内（トップ） ───────── */
+/* ───────── 伝言板（トップ。中身は _includes/dengon.md） ───────── */
+.dengon {
+  margin: 48px auto 0;
+}
+
+.dengon-body {
+  padding: 16px 20px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--bg-raise);
+  color: var(--ink-body);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.dengon-body > :first-child {
+  margin-top: 0;
+}
+
+.dengon-body > :last-child {
+  margin-bottom: 0;
+}
+
+.dengon-body p {
+  margin: 0 0 0.7em;
+}
+
+.dengon-body h3, .dengon-body h4 {
+  margin: 1.2em 0 0.3em;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.dengon-body ul, .dengon-body ol {
+  margin: 0 0 0.7em;
+  padding-left: 1.4em;
+}
+
+.dengon-body li::marker {
+  color: var(--dawn-hi);
+}
+
+.dengon-body strong {
+  color: var(--ink);
+}
+
+.dengon-body a {
+  color: var(--ink);
+  text-decoration-color: var(--dawn-hi);
+  text-underline-offset: 3px;
+}
+
+.dengon-body a:hover {
+  color: var(--lamp);
+}
+
+.dengon + .departures {
+  margin-top: 48px;
+}
+
+@media (max-width: 720px) {
+  .dengon {
+    margin-top: 32px;
+  }
+  .dengon-body {
+    padding: 12px 14px;
+  }
+  .dengon + .departures {
+    margin-top: 36px;
+  }
+}
 .departures {
   margin: 56px auto 0;
 }
