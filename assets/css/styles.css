@@ -397,7 +397,29 @@ img {
 }
 
 /* ───────── 発車案内（トップ） ───────── */
-/* ───────── 伝言板（トップ。中身は _includes/dengon.md） ───────── */
+/* ───────── 伝言板（トップ。中身は _boards/ のいちばん新しいお知らせ） ───────── */
+.dengon-body .dengon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.dengon-meta time {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.dengon-body .dengon-more {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
 .dengon {
   margin: 48px auto 0;
 }
@@ -2675,6 +2697,385 @@ a.pager-btn:hover {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ───────── 析出世界の計器盤（_includes/crystal-panel.html／assets/js/crystal.js） ───────── */
+.cr-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 22px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  /* トップのヒーローと同じ、夜明け前の空 */
+  background: linear-gradient(180deg, var(--dawn) 0%, #5b1a22 14%, #2a1630 38%, #10111b 72%, var(--bg-sunk) 100%);
+}
+
+.cr-panel .city {
+  opacity: 0.55;
+}
+
+.cr-head, .cr-instruments, .cr-board {
+  position: relative;
+}
+
+.cr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cr-ep {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cr-ep-ja {
+  font-weight: 900;
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.cr-ep .flap {
+  --h: 34px;
+  --w: 26px;
+  font-size: 20px;
+  font-family: var(--font-mono);
+}
+
+.cr-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--sakura);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.cr-name i {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: var(--ink-dim);
+  text-align: right;
+}
+
+.cr-instruments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.cr-inst {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.cr-inst svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+}
+
+.cr-inst figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cr-inst figcaption i {
+  margin-left: 6px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--ink-faint);
+}
+
+.cr-inst-fc figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-weight: 400;
+}
+
+.cr-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cr-read em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+.cr-read .hisui-tiles .flap {
+  --h: 22px;
+  --w: 13px;
+  font-size: 12px;
+}
+
+.cr-read .hisui-tiles .flap + .flap {
+  margin-left: 1px;
+}
+
+.cr-board {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(7, 8, 11, 0.82);
+}
+
+.cr-board-label {
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-dim);
+}
+
+.cr-board .flap-row {
+  justify-content: flex-start;
+}
+
+.cr-board .flap {
+  --h: 26px;
+  --w: 20px;
+  font-size: 14px;
+}
+
+/* 圧力計の文字盤 */
+.cr-tick {
+  stroke: #2a251c;
+  stroke-width: 1;
+}
+
+.cr-tick-major {
+  stroke: #15130f;
+  stroke-width: 2.2;
+}
+
+.cr-arc {
+  fill: none;
+  stroke: #15130f;
+  stroke-width: 1.2;
+}
+
+.cr-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #15130f;
+}
+
+.cr-pin {
+  fill: #5a4a2c;
+}
+
+.cr-mark {
+  fill: #c2342a;
+}
+
+.cr-face-ja {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  fill: #15130f;
+  letter-spacing: 0.2em;
+}
+
+.cr-face-en {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  fill: #5a5244;
+  letter-spacing: 0.4em;
+}
+
+.cr-needle path {
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.5;
+}
+
+.cr-needle-red path {
+  fill: #c2342a;
+}
+
+.cr-needle-black path {
+  fill: #15130f;
+}
+
+.cr-glare {
+  fill: #fff;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+/* フライトコンピュータ */
+.cr-fc-bezel {
+  fill: #1b1e25;
+  stroke: #4a4f5a;
+  stroke-width: 1.5;
+}
+
+.cr-fc-rose {
+  fill: #23272f;
+  stroke: #0b0c10;
+  stroke-width: 1;
+}
+
+.cr-fc-sky {
+  fill: #0b1320;
+  stroke: #3a4250;
+  stroke-width: 1;
+}
+
+.cr-fc-ring {
+  fill: none;
+  stroke: #2c3a52;
+  stroke-width: 0.8;
+}
+
+.cr-fc-tick {
+  stroke: #d8d4cc;
+  stroke-width: 0.9;
+}
+
+.cr-fc-num {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  fill: #d8d4cc;
+}
+
+.cr-fc-card {
+  font-family: var(--font-ja);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--lamp);
+}
+
+.cr-fc-dist {
+  fill: var(--lamp);
+}
+
+.cr-fc-lubber {
+  fill: var(--lamp);
+  stroke: #0b0c10;
+  stroke-width: 0.8;
+}
+
+.cr-fc-zenith {
+  stroke: #6f7a8c;
+  stroke-width: 1;
+}
+
+.cr-fc-trail {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 0.9;
+  opacity: 0.35;
+}
+
+.cr-fc-past {
+  fill: var(--lamp);
+  opacity: 0.45;
+}
+
+.cr-fc-prev {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.cr-fc-op {
+  stroke: var(--sakura);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cr-fc-glow {
+  fill: var(--lamp);
+  opacity: 0.25;
+}
+
+.cr-fc-cur {
+  fill: var(--lamp);
+}
+
+@media (max-width: 720px) {
+  .cr-panel {
+    margin: 0 -16px 20px;
+    padding: 12px 10px 14px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  .cr-instruments {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+  .cr-inst-fc {
+    grid-column: 1/-1;
+    max-width: 280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+/* ───────── 小説（作品一覧・作品ページ・各話） ───────── */
+.novel-status {
+  margin: 0 0 16px;
+}
+
+.novel-intro {
+  max-width: var(--measure);
+  margin: 0 0 32px;
+}
+
+.novel-foot {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.novel-work-link {
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.novel-work-link:hover {
+  color: var(--ink);
+}
+
+/* ───────── 人工言語（body.conlang のページだけ自作フォントを優先） ─────────
+   KuiluUnifiedFont にあるのは、空白・ギリシャ文字・キリル文字の一部・
+   アルメニア文字・ジョージア文字・私用領域（U+10112B〜101387）だけ。
+   英数字と日本語はこのフォントにないので、後ろの字体で出る */
+@font-face {
+  font-family: "KuiluUnifiedFont";
+  src: url("../fonts/KuiluUnifiedFont.woff2") format("woff2");
+  font-display: swap;
+}
+body.conlang {
+  --font-ja: "KuiluUnifiedFont", "Noto Sans JP", "asteain", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-serif: "KuiluUnifiedFont", "Noto Serif JP", "asteain", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-mono: "KuiluUnifiedFont", "JetBrains Mono", "Noto Sans JP", monospace;
 }
 
 /* 路線色（_data/lines.yml から生成） */
