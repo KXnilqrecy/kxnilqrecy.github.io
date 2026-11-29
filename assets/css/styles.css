@@ -3065,7 +3065,7 @@ a.pager-btn:hover {
 
 /* ───────── 人工言語（body.conlang のページだけ自作フォントを優先） ─────────
    KuiluUnifiedFont にあるのは、空白・ギリシャ文字・キリル文字の一部・
-   アルメニア文字・ジョージア文字・私用領域（U+10112B〜101387）だけ。
+   アルメニア文字・ジョージア文字・私用領域（U+10112B〜、U+101400〜）だけ。
    英数字と日本語はこのフォントにないので、後ろの字体で出る */
 @font-face {
   font-family: "KuiluUnifiedFont";
@@ -3076,6 +3076,34 @@ body.conlang {
   --font-ja: "KuiluUnifiedFont", "Noto Sans JP", "asteain", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
   --font-serif: "KuiluUnifiedFont", "Noto Serif JP", "asteain", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font-mono: "KuiluUnifiedFont", "JetBrains Mono", "Noto Sans JP", monospace;
+  /* 縦書きの列の高さ。これを超えると、空白のところで右の列へ進む */
+  --tate-col: 12em;
+}
+
+/* ───────── 縦書き（U+101400〜U+1014FF。囲むのは assets/js/tate.js） ─────────
+   字を時計回りに90°回して上から下へ書き、列は左から右へ進む（モンゴル文字と同じ向き） */
+.tate {
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+  max-inline-size: var(--tate-col);
+}
+
+/* 日本語の文の中に混ざったもの */
+.tate:not(.tate-block) {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0.2em 0.15em;
+  line-height: 1.5;
+}
+
+/* 段落がまるごと縦書きのもの */
+.tate-block {
+  display: block;
+  inline-size: var(--tate-col);
+  max-inline-size: none;
+  max-width: 100%;
+  overflow-x: auto;
+  line-height: 1.8;
 }
 
 /* 路線色（_data/lines.yml から生成） */
