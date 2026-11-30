@@ -399,7 +399,7 @@
   function routeMap(svg, data) {
     const NS = 'http://www.w3.org/2000/svg';
     const FONT = 'Noto Sans JP, sans-serif';
-    const UX = 80, UY = 60, OX = 400, OY = 56;
+    const UX = 80, UY = 60, OX = 412, OY = 56;
     const X = x => OX + x * UX, Y = y => OY + y * UY;
     const el = (tag, attrs, parent) => {
       const e = document.createElementNS(NS, tag);

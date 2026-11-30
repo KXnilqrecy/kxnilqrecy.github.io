@@ -3106,6 +3106,711 @@ body.conlang {
   line-height: 1.8;
 }
 
+/* ═══════════════════════════════════════════════
+   ニルクレシアンズ・マンション（構成員の全景と、各自の部屋）
+   描画は assets/js/mansion.js
+   ═══════════════════════════════════════════════ */
+/* ───────── 全景 ───────── */
+.mn-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--dawn) 0, #5b1a22 70px, #2a1630 240px, #10111b 520px, var(--bg) 100%);
+}
+
+.mn-head {
+  position: relative;
+  z-index: 3;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.mn-home {
+  position: absolute;
+  left: 24px;
+  top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.mn-home:hover {
+  color: var(--lamp);
+}
+
+.mn-title {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin: 30px 0 0;
+  line-height: 1;
+}
+
+.mn-title .flap-row {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.mn-title .flap {
+  --h: 50px;
+  --w: 40px;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.mn-title .flap + .flap {
+  margin-left: 0;
+}
+
+.mn-latin {
+  margin-top: 12px;
+  padding-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--ink-dim);
+}
+
+.mn-desc {
+  margin: 12px auto 0;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  text-shadow: 0 1px 6px #000;
+}
+
+.mn-scene {
+  position: relative;
+  margin-top: -30px;
+}
+
+.mn-scene > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 90%, transparent 100%);
+}
+
+.mn-stage {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.mn-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mn-lines path {
+  fill: none;
+  stroke: var(--sakura);
+  stroke-width: 1.2;
+  opacity: 0.75;
+}
+
+.mn-lines polygon {
+  fill: var(--sakura);
+}
+
+.mn-lines .is-hot path {
+  stroke: var(--c);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+.mn-lines .is-hot polygon {
+  fill: var(--c);
+}
+
+.mn-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 読み込み中は名札を隠して場所だけ取る。4秒たっても描けないとき（スクリプト無効など）は一覧で出す */
+.mn-scene:not(.is-ready) {
+  min-height: 600px;
+  margin-top: 24px;
+}
+
+.mn-scene:not(.is-ready) .mn-tags {
+  visibility: hidden;
+  animation: mn-show 0s linear 4s forwards;
+}
+
+@keyframes mn-show {
+  to {
+    visibility: visible;
+  }
+}
+.mn-scene:not(.is-ready) .mn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.mn-scene:not(.is-ready) > canvas {
+  display: none;
+}
+
+.is-ready .mn-tag {
+  position: absolute;
+}
+
+.mn-tag {
+  display: block;
+  width: 216px;
+  padding: 6px 10px 6px;
+  text-decoration: none;
+  line-height: 1.4;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0, rgba(7, 8, 11, 0.82) 30%);
+}
+
+.mn-tag:focus-visible {
+  outline: 1px solid var(--lamp);
+}
+
+.mn-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.mn-no {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c);
+}
+
+.mn-name {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.mn-tag:hover .mn-name, .mn-tag:focus-visible .mn-name {
+  color: var(--lamp);
+}
+
+.mn-stage.is-narrow .mn-tag {
+  width: auto;
+  max-width: 132px;
+  padding: 3px 6px;
+}
+
+.mn-stage.is-narrow .mn-pos {
+  display: none;
+}
+
+.mn-stage.is-narrow .mn-name {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.mn-stage.is-narrow .mn-top {
+  font-size: 10px;
+}
+
+.mn-stage.is-narrow .mn-no {
+  font-size: 9px;
+}
+
+.mn-foot {
+  margin-top: 48px;
+}
+
+.mn-rest {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 14px;
+}
+
+.mn-rest ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .mn-home {
+    position: static;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .mn-head {
+    padding-top: 12px;
+  }
+  .mn-title {
+    margin-top: 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .mn-title .flap {
+    --h: 38px;
+    --w: 30px;
+    font-size: 21px;
+  }
+  .mn-title .mn-dot {
+    display: none;
+  }
+  .mn-latin {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+  }
+  .mn-scene {
+    margin-top: -6px;
+  }
+}
+/* ───────── 個別の部屋 ───────── */
+body:has(.rm-view) {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 34px), var(--bg);
+}
+
+.rm-view {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--dawn) 0, #4a1820 20%, #1d1426 55%, var(--bg) 100%);
+}
+
+.rm-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rm-view::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 54px;
+  background: linear-gradient(180deg, transparent, var(--bg));
+  pointer-events: none;
+}
+
+.rm-nav {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rm-nav a {
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.rm-nav a:hover {
+  color: var(--lamp);
+}
+
+.rm-nav .band-home {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 表札 */
+.rm-plate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 640px;
+  margin: -46px auto 0;
+  padding: 18px 22px;
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raise);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.rm-plate::before, .rm-plate::after { /* ねじ */
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8b8f99, #2a2d35 70%);
+}
+
+.rm-plate::before {
+  left: 8px;
+}
+
+.rm-plate::after {
+  right: 8px;
+}
+
+.rm-plate img {
+  width: 76px;
+  height: 76px;
+  flex: none;
+}
+
+.rm-who {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.45;
+}
+
+.rm-pos {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.rm-name {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.rm-id {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  overflow-wrap: anywhere;
+}
+
+.rm-number {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--line);
+  line-height: 1.2;
+}
+
+.rm-number small {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.rm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas: "bio   nest" "posts nest";
+  grid-template-rows: auto 1fr;
+  gap: 40px 36px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+/* 自己紹介：壁の貼り紙 */
+.rm-bio {
+  grid-area: bio;
+}
+
+.rm-note {
+  position: relative;
+  padding: 26px 26px 22px;
+  background: #e9e3d6;
+  color: #23201b;
+  font-size: 16px;
+  line-height: 2;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  transform: rotate(-0.5deg);
+}
+
+.rm-note p {
+  margin: 0;
+}
+
+.rm-note p + p {
+  margin-top: 0.8em;
+}
+
+.rm-note a {
+  color: inherit;
+}
+
+.rm-note::before { /* 画鋲 */
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--line) 45%, #33130d 100%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* 記事：本棚の段に並べる */
+.rm-posts {
+  grid-area: posts;
+}
+
+.rm-shelf {
+  border: 6px solid #2b1f17;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: #0f0c0b;
+}
+
+.rm-shelf .timetable {
+  border-top: 0;
+}
+
+.rm-shelf .timetable li {
+  position: relative;
+  border-bottom: 9px solid #2b1f17;
+  box-shadow: inset 0 -1px 0 #4a3526;
+}
+
+.rm-shelf .tt-row:hover, .rm-shelf .tt-row:focus-visible {
+  background: #1a1412;
+}
+
+@media (min-width: 721px) {
+  .rm-shelf .tt-row {
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+  }
+}
+.rm-shelf .empty {
+  margin: 0;
+  padding: 24px 18px;
+  border-bottom: 9px solid #2b1f17;
+}
+
+/* すばこ：巣箱の形の枠 */
+.rm-nest {
+  grid-area: nest;
+}
+
+.rm-roof {
+  height: 46px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+.rm-box {
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--line);
+  border-radius: 0 0 6px 6px;
+  background: var(--bg-raise);
+  overflow: hidden;
+}
+
+.rm-box-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.4;
+}
+
+.rm-hole {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000;
+  border: 3px solid #2b1f17;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--rule-strong);
+}
+
+.rm-box-head h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.rm-box-head p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.rm-box .sb-card {
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rm-box .sb-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.rm-box .sb-body {
+  font-size: 14.5px;
+}
+
+.rm-box .sb-card:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rm-box .sb-no {
+  font-size: 10px;
+}
+
+.rm-box .empty {
+  margin: 0;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rm-more {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--ink-dim);
+}
+
+.rm-more:hover {
+  color: var(--lamp);
+}
+
+/* 隣の部屋 */
+.rm-doors {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 64px;
+}
+
+.rm-door {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px 4px 0 0;
+  border-bottom: 3px solid var(--rule-strong);
+  text-decoration: none;
+  line-height: 1.5;
+  background: var(--bg-raise);
+}
+
+.rm-door:hover {
+  border-color: var(--line);
+}
+
+.rm-door small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.rm-door b {
+  font-size: 15px;
+}
+
+.rm-door.next {
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .rm-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bio" "nest" "posts";
+    grid-template-rows: none;
+    gap: 34px;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 720px) {
+  .rm-view {
+    height: 330px;
+  }
+  .rm-nav {
+    top: 8px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rm-nav .band-home {
+    font-size: 14px;
+  }
+  .rm-plate {
+    margin: -30px 16px 0;
+    padding: 14px 14px;
+    gap: 12px;
+  }
+  .rm-plate img {
+    width: 52px;
+    height: 52px;
+  }
+  .rm-name {
+    font-size: 21px;
+    letter-spacing: 0.04em;
+  }
+  .rm-number {
+    font-size: 19px;
+    padding-left: 12px;
+  }
+  .rm-pos {
+    font-size: 11px;
+  }
+  .rm-id {
+    font-size: 11px;
+  }
+  .rm-doors {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rm-doors .back-link {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-name {
+    transition: none;
+  }
+}
 /* 路線色（_data/lines.yml から生成） */
 .ln-M {
   --c: #e3a73b;
